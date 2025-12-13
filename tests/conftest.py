@@ -1,4 +1,6 @@
 import pytest
+import matplotlib
+matplotlib.use("Agg")
 
 @pytest.fixture
 def small_transactions():

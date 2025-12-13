@@ -2,10 +2,12 @@
 import time
 import heapq
 from typing import List, Tuple
+from pathlib import Path
 
 from src.transactions import load_transactions_from_csv, build_graph_from_transactions
 from src.graph_structure import CoPurchaseGraph
 from src.avl_index import AVLIndex
+from src.visualisation  import plot_global_top_edges, plot_ego_graph
 
 # TransactionList baseline
 class TransactionListModel:
@@ -241,6 +243,39 @@ def main():
     print(f"  Build Graph:       {t_graph:.4f}s")
     print(f"  Graph pair-cache:  {t_cache:.4f}s")
     print(f"  Build AVLIndex:    {t_avl:.4f}s")
+
+    # ----------------------------
+    # Visualisation
+    # ----------------------------
+    try:
+
+        PROJECT_ROOT = Path(__file__).resolve().parents[1]
+        OUTPUT_DIR = PROJECT_ROOT / "outputs"
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+        # Figure 1: Global Top-20 strongest edges
+        plot_global_top_edges(
+            graph,
+            top_k=20,
+            title="Global Top-20 Strongest Co-Purchase Relationships",
+            save_path=OUTPUT_DIR / "global_top_edges.png",
+            show=True,
+        )
+        print(f"\n[Visualisation] Saved to {OUTPUT_DIR / 'global_top_edges.png'}")
+
+        # Figure 2: Whole milk ego graph
+        plot_ego_graph(
+            graph,
+            center_item="whole milk",
+            top_n_neighbors=15,
+            title="Ego Network of 'Whole Milk'",
+            save_path=OUTPUT_DIR / "whole_milk_ego.png",
+            show=True,
+        )
+        print(f"[Visualisation] Saved to {OUTPUT_DIR / 'whole_milk_ego.png'}")
+
+    except Exception as e:
+        print(f"\n[Visualisation] Skipped (reason: {e})")
 
 
 if __name__ == "__main__":
