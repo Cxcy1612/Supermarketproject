@@ -1,4 +1,4 @@
-# Task 2 – Supermarket Market Basket Analysis
+ # Task 2 – Supermarket Market Basket Analysis
 
 Programming for Artificial Intelligence
 
@@ -127,35 +127,74 @@ This allows a direct and transparent comparison of **time complexity and scalabi
 
 ---
 
+## Visualisation 
+
+In addition to the core analytical queries, this project includes an optional **visualisation** to improve interpretability and provide intuitive insights into item relationships.
+
+The visualisation is built directly on top of the **co-purchase graph** and produces two complementary figures:
+
+### Figure 1: Global Strongest Associations
+
+This figure visualises the **top-k strongest co-purchase relationships** across the entire dataset.
+
+* Only the strongest edges are included to reduce visual clutter
+* Edge thickness represents co-occurrence strength
+* The layout highlights the overall structure of dominant item relationships
+
+This global view provides a high-level understanding of the most influential product associations in the dataset.
+
+### Figure 2: Ego Network of a Target Item
+
+This figure shows an **ego network** centred on a specific product (e.g. *whole milk*).
+
+* The centre node represents the target item
+* Only the top-N strongest neighbouring items are displayed
+* A radial layout is used to clearly show local relationships
+
+This view is particularly suitable for **recommendation-style analysis**, illustrating which products are most strongly associated with a given item.
+
+Both figures are generated programmatically and saved to the `outputs/` directory.  
+The visualisation is fully reproducible and does not affect the benchmark results.
+
+
+---
+
 ## Project Structure
 
 ```
 Task2/
 │
 ├── data/
-│   └── Supermarket_dataset_PAI.csv   # Supermarket transaction dataset
+│   └── Supermarket_dataset_PAI.csv    # Supermarket transaction dataset
 │
 ├── src/
 │   ├── __init__.py
-│   ├── main.py                       # Benchmark runner (TransactionList vs Graph vs AVLIndex)
-│   ├── transactions.py               # CSV loader and transaction grouping
-│   ├── transactionList.py            # Baseline Transaction List model
-│   ├── graph_structure.py             # Co-purchase graph (adjacency list)
-│   ├── algorithms.py                  # Graph algorithms and queries
-│   ├── avl_tree.py                    # AVL tree implementation
-│   └── avl_index.py                   # AVL-based ranking index
+│   ├── main.py                        # Benchmark runner (TransactionList vs Graph vs AVLIndex)
+│   ├── transactions.py                # CSV loader and transaction grouping
+│   ├── transactionList.py             # Baseline Transaction List model
+│   ├── graph_structure.py              # Co-purchase graph (adjacency list)
+│   ├── algorithms.py                   # Graph algorithms and queries
+│   ├── avl_tree.py                     # AVL tree implementation
+│   ├── avl_index.py                    # AVL-based ranking index
+│   └── visualisation.py                # Graph visualisation utilities (global & ego graphs)
 │
 ├── tests/
 │   ├── __init__.py
-│   ├── conftest.py                    # Shared pytest fixtures
-│   ├── test_transactions.py           # CSV loading tests
-│   ├── test_transaction_list.py       # TransactionList tests
-│   ├── test_graph_structure.py         # Graph structure tests
-│   ├── test_algorithms.py              # Graph algorithm tests
-│   └── test_avl_index.py               # AVLIndex tests
+│   ├── conftest.py                     # Shared pytest fixtures (non-GUI backend)
+│   ├── test_transactions.py            # CSV loading tests
+│   ├── test_transaction_list.py        # TransactionList tests
+│   ├── test_graph_structure.py          # Graph structure tests
+│   ├── test_algorithms.py               # Graph algorithm tests
+│   ├── test_avl_index.py                # AVLIndex tests
+│   └── test_visualisation.py            # Visualisation tests (file generation, no GUI)
 │
-├── pytest.ini                          # Pytest configuration
+├── outputs/
+│   ├── item_relationship_graph.png     # Global strongest co-purchase relationships
+│   └── whole_milk_ego.png               # Ego network of 'whole milk'
+│
+├── pytest.ini                           # Pytest configuration
 └── README.md
+
 ```
 
 ---
@@ -174,7 +213,7 @@ This will:
 * Build all three data structures
 * Execute and time all queries
 * Print a detailed benchmark comparison
-
+* Generate optional visualisations of item relationships 
 ---
 
 ## Running Tests
@@ -194,6 +233,7 @@ The test suite covers:
 * Algorithm correctness
 * AVL index behaviour
 * Edge cases and invalid inputs
+* Visualisations of item relationships 
 
 All tests pass under the provided configuration.
 
@@ -217,4 +257,3 @@ Together, these designs allow both **theoretical comparison** and **practical pe
 * Ready for submission
 
 ---
-
