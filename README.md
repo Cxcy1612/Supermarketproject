@@ -162,7 +162,7 @@ The visualisation is fully reproducible and does not affect the benchmark result
 ## Project Structure
 
 ```
-Task2/
+Project/
 │
 ├── data/
 │   └── Supermarket_dataset_PAI.csv    # Supermarket transaction dataset
