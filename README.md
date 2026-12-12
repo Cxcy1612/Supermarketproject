@@ -4,7 +4,7 @@ Programming for Artificial Intelligence
 
 ## Project Overview
 
-This project implements **Task 2** of the individual assessment, focusing on **data structure and algorithm design** using a real-world supermarket transaction dataset.
+This project focuses on **data structure and algorithm design** using a real-world supermarket transaction dataset.
 
 The goal is to analyse **customer purchasing patterns** and efficiently answer questions such as:
 
