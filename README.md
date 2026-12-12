@@ -1,4 +1,4 @@
- # Task 2 – Supermarket Market Basket Analysis
+ # Supermarket Market Basket Analysis
 
 Programming for Artificial Intelligence
 
